@@ -21,6 +21,8 @@ import {
   Hash,
   DollarSign,
   Store,
+  ChevronLeft,
+  ChevronRight,
 } from 'lucide-react'
 
 const QUICK_TOPICS = [
@@ -81,9 +83,12 @@ export default function App() {
   const [sourceFilter, setSourceFilter] = useState('')
   const [sortBy, setSortBy] = useState('relevance')
 
-  // Hybrid web collection controls
+  // Hybrid web collection & pagination controls
   const [autoCollect, setAutoCollect] = useState(true)
   const [viewMode, setViewMode] = useState('grid')
+  const [page, setPage] = useState(1)
+  const [pageSize, setPageSize] = useState(48)
+  const resultsTopRef = useRef(null)
 
   // Data state
   const [books, setBooks] = useState([])
@@ -146,6 +151,8 @@ export default function App() {
       overrideField = undefined,
       overrideOrigin = undefined,
       overrideSource = undefined,
+      targetPage = 1,
+      overridePageSize = undefined,
     } = {}) => {
       setLoading(true)
       if (forceLive) setCrawlBanner(null)
@@ -155,6 +162,8 @@ export default function App() {
         const activeField = overrideField !== undefined ? overrideField : field
         const activeOrigin = overrideOrigin !== undefined ? overrideOrigin : origin
         const activeSource = overrideSource !== undefined ? overrideSource : sourceFilter
+        const activeLimit = overridePageSize !== undefined ? overridePageSize : pageSize
+        const activeOffset = Math.max(0, (targetPage - 1) * activeLimit)
 
         if (activeQ.trim()) params.set('q', activeQ.trim())
         params.set('field', activeField)
@@ -170,7 +179,8 @@ export default function App() {
         if (hasIsbn) params.set('has_isbn', 'true')
         if (activeSource) params.set('source', activeSource)
         params.set('sort_by', sortBy)
-        params.set('limit', '48')
+        params.set('limit', String(activeLimit))
+        params.set('offset', String(activeOffset))
         params.set('auto_collect', autoCollect ? 'true' : 'false')
         if (forceLive) params.set('force_live', 'true')
 
@@ -199,9 +209,9 @@ export default function App() {
           isStaticModeRef.current = true
         }
 
-        // GitHub Pages Static Mode (2,079+ pre-indexed books + live CORS browser crawler)
+        // GitHub Pages Static Mode (2,911+ pre-indexed books + live CORS browser crawler)
         let staticData = await searchStaticCatalog(params)
-        if (activeQ.trim() && (forceLive || (autoCollect && staticData.total < 4))) {
+        if (activeQ.trim() && activeOffset === 0 && (forceLive || (autoCollect && staticData.total < 4))) {
           const crawlRes = await crawlBrowserLive(activeQ.trim())
           if (crawlRes) {
             setCrawlBanner(crawlRes)
@@ -233,6 +243,7 @@ export default function App() {
       hasIsbn,
       sourceFilter,
       sortBy,
+      pageSize,
       autoCollect,
       fetchStatsAndSites,
     ]
@@ -245,7 +256,8 @@ export default function App() {
 
   useEffect(() => {
     const timer = setTimeout(() => {
-      runSearch()
+      setPage(1)
+      runSearch({ targetPage: 1 })
     }, 260)
     return () => clearTimeout(timer)
   }, [
@@ -263,9 +275,27 @@ export default function App() {
     sortBy,
   ])
 
+  const goToPage = (nextPage) => {
+    const totalPages = Math.max(1, Math.ceil(total / pageSize))
+    const clamped = Math.min(Math.max(1, nextPage), totalPages)
+    if (clamped === page) return
+    setPage(clamped)
+    runSearch({ targetPage: clamped })
+    if (resultsTopRef.current) {
+      resultsTopRef.current.scrollIntoView({ behavior: 'smooth', block: 'start' })
+    }
+  }
+
+  const handlePageSizeChange = (newSize) => {
+    setPageSize(newSize)
+    setPage(1)
+    runSearch({ targetPage: 1, overridePageSize: newSize })
+  }
+
   const handleSearchSubmit = (e) => {
     e.preventDefault()
-    runSearch()
+    setPage(1)
+    runSearch({ targetPage: 1 })
   }
 
   const clearAllFilters = () => {
@@ -283,8 +313,9 @@ export default function App() {
     setHasIsbn(false)
     setSourceFilter('')
     setSortBy('relevance')
+    setPage(1)
     setCrawlBanner(null)
-    setTimeout(() => runSearch({ overrideQuery: '', overrideField: 'all', overrideOrigin: '', overrideSource: '' }), 20)
+    setTimeout(() => runSearch({ overrideQuery: '', overrideField: 'all', overrideOrigin: '', overrideSource: '', targetPage: 1 }), 20)
   }
 
   const copyIsbn = (e, val) => {
@@ -459,6 +490,21 @@ export default function App() {
 
   const userRequestedSites = pkSitesData.sites.filter((s) => s.origin_group === 'user_requested')
   const discoveredPkSites = pkSitesData.sites.filter((s) => s.origin_group === 'discovered_pk')
+  const totalPages = Math.max(1, Math.ceil(total / pageSize))
+  const startIndex = total === 0 ? 0 : (page - 1) * pageSize + 1
+  const endIndex = Math.min(total, (page - 1) * pageSize + books.length)
+
+  const getVisiblePageNumbers = () => {
+    if (totalPages <= 7) return Array.from({ length: totalPages }, (_, i) => i + 1)
+    const pages = [1]
+    const left = Math.max(2, page - 1)
+    const right = Math.min(totalPages - 1, page + 1)
+    if (left > 2) pages.push('...')
+    for (let p = left; p <= right; p++) pages.push(p)
+    if (right < totalPages - 1) pages.push('...')
+    pages.push(totalPages)
+    return pages
+  }
 
   return (
     <div className="app-shell">
@@ -567,7 +613,8 @@ export default function App() {
                 className="btn btn-ghost"
                 onClick={() => {
                   setQuery('')
-                  runSearch({ overrideQuery: '' })
+                  setPage(1)
+                  runSearch({ overrideQuery: '', targetPage: 1 })
                 }}
                 title="Clear search query"
               >
@@ -584,7 +631,10 @@ export default function App() {
               type="button"
               className="btn btn-outline"
               disabled={loading || (!query.trim() && !titleFilter && !authorFilter && !publisherFilter && !isbnFilter)}
-              onClick={() => runSearch({ forceLive: true })}
+              onClick={() => {
+                setPage(1)
+                runSearch({ forceLive: true, targetPage: 1 })
+              }}
               title={`Crawl all ${pkSitesData.total_sites} Pakistani bookstores & global catalogs live right now`}
             >
               <Sparkles size={15} />
@@ -603,7 +653,8 @@ export default function App() {
                   onClick={() => {
                     setQuery(topic)
                     setField('all')
-                    runSearch({ overrideQuery: topic, overrideField: 'all' })
+                    setPage(1)
+                    runSearch({ overrideQuery: topic, overrideField: 'all', targetPage: 1 })
                   }}
                 >
                   {topic}
@@ -805,9 +856,15 @@ export default function App() {
           </div>
         )}
 
-        <div className="toolbar-row">
+        <div className="toolbar-row" ref={resultsTopRef}>
           <div className="results-summary">
-            Showing <strong>{books.length}</strong> of <strong>{total.toLocaleString()}</strong> matching books
+            Showing <strong>{total === 0 ? 0 : `${startIndex}–${endIndex}`}</strong> of{' '}
+            <strong>{total.toLocaleString()}</strong> matching books
+            {totalPages > 1 ? (
+              <span style={{ marginLeft: 6, color: '#64748b' }}>
+                (Page <strong>{page}</strong> of <strong>{totalPages}</strong>)
+              </span>
+            ) : null}
             {origin === 'pakistan' ? ' from Pakistani Bookstores & Publishers' : ''}
             {sourceFilter ? ` on ${sourceFilter}` : ''}
             {query.trim() ? (
@@ -819,6 +876,39 @@ export default function App() {
           </div>
 
           <div className="toolbar-actions">
+            {totalPages > 1 && (
+              <div style={{ display: 'inline-flex', alignItems: 'center', gap: 4 }}>
+                <button
+                  type="button"
+                  className="page-num-btn"
+                  disabled={page <= 1 || loading}
+                  onClick={() => goToPage(page - 1)}
+                  title="Previous Page"
+                >
+                  <ChevronLeft size={16} />
+                </button>
+                <button
+                  type="button"
+                  className="page-num-btn"
+                  disabled={page >= totalPages || loading}
+                  onClick={() => goToPage(page + 1)}
+                  title="Next Page"
+                >
+                  <ChevronRight size={16} />
+                </button>
+              </div>
+            )}
+
+            <select
+              className="sort-select"
+              value={pageSize}
+              onChange={(e) => handlePageSizeChange(Number(e.target.value))}
+              aria-label="Books per page"
+            >
+              <option value={24}>24 / page</option>
+              <option value={48}>48 / page</option>
+              <option value={96}>96 / page</option>
+            </select>
             <select
               className="sort-select"
               value={sortBy}
@@ -1046,6 +1136,54 @@ export default function App() {
               </tbody>
             </table>
           </div>
+        )}
+
+        {/* Bottom Pagination Bar */}
+        {total > 0 && totalPages > 1 && (
+          <nav className="pagination-bar" aria-label="Search results pagination">
+            <div style={{ fontSize: '0.84rem', color: '#475569' }}>
+              Showing <strong>{startIndex}–{endIndex}</strong> of <strong>{total.toLocaleString()}</strong> books
+              {' · '}Page <strong>{page}</strong> of <strong>{totalPages}</strong>
+            </div>
+
+            <div className="page-buttons">
+              <button
+                type="button"
+                className="page-num-btn"
+                disabled={page <= 1 || loading}
+                onClick={() => goToPage(page - 1)}
+              >
+                <ChevronLeft size={15} style={{ marginRight: 2 }} /> Prev
+              </button>
+
+              {getVisiblePageNumbers().map((item, idx) =>
+                item === '...' ? (
+                  <span key={`el-${idx}`} className="page-ellipsis">
+                    …
+                  </span>
+                ) : (
+                  <button
+                    key={item}
+                    type="button"
+                    className={`page-num-btn ${page === item ? 'active' : ''}`}
+                    disabled={loading}
+                    onClick={() => goToPage(item)}
+                  >
+                    {item}
+                  </button>
+                )
+              )}
+
+              <button
+                type="button"
+                className="page-num-btn"
+                disabled={page >= totalPages || loading}
+                onClick={() => goToPage(page + 1)}
+              >
+                Next <ChevronRight size={15} style={{ marginLeft: 2 }} />
+              </button>
+            </div>
+          </nav>
         )}
       </main>
 

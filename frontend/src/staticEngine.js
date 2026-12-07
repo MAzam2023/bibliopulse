@@ -55,6 +55,7 @@ export async function searchStaticCatalog(params) {
   const sourceF = (params.get('source') || '').trim().toLowerCase()
   const sortBy = params.get('sort_by') || 'relevance'
   const limit = parseInt(params.get('limit') || '48', 10)
+  const offset = parseInt(params.get('offset') || '0', 10)
 
   const qIsbn = q.replace(/[\s-]/g, '').toUpperCase()
   const isIsbnQuery = /^[0-9]{9}[0-9X]$|^97[89][0-9]{10}$/.test(qIsbn)
@@ -135,7 +136,9 @@ export async function searchStaticCatalog(params) {
 
   return {
     total: scored.length,
-    items: scored.slice(0, limit).map((s) => s.book),
+    limit,
+    offset,
+    items: scored.slice(offset, offset + limit).map((s) => s.book),
   }
 }
 
