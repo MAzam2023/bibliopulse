@@ -1,0 +1,20 @@
+services:
+  - type: web
+    name: bibliopulse-book-search
+    runtime: docker
+    dockerfilePath: ./Dockerfile
+    healthCheckPath: /api/health
+    envVars:
+      - key: BOOKS_DB_PATH
+        value: /data/books_index.db
+      - key: CRAWL_RATE_LIMIT_PER_MIN
+        value: "6"
+      - key: PUBLIC_AUTO_COLLECT
+        value: "true"
+      # Optional: set a secret PIN in Render Dashboard to lock bulk web crawling
+      # - key: ADMIN_CRAWL_KEY
+      #   sync: false
+    disk:
+      name: bibliopulse-sqlite-data
+      mountPath: /data
+      sizeGB: 1
