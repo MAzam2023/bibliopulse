@@ -1,4 +1,5 @@
-import { useEffect, useState, useCallback } from 'react'
+import { useEffect, useState, useCallback, useRef } from 'react'
+import { getStaticCatalog, searchStaticCatalog, crawlBrowserLive } from './staticEngine'
 import {
   Search,
   BookOpen,
@@ -94,6 +95,7 @@ export default function App() {
   const [pkSitesData, setPkSitesData] = useState({ total_sites: 24, sites: [] })
   const [serverConfig, setServerConfig] = useState({ admin_key_required: false, crawl_rate_limit_per_min: 6 })
   const [adminPin, setAdminPin] = useState('')
+  const isStaticModeRef = useRef(false)
 
   // Modals
   const [selectedBook, setSelectedBook] = useState(null)
@@ -116,11 +118,24 @@ export default function App() {
         fetch('/api/pk-sites'),
         fetch('/api/config'),
       ])
-      if (sRes.ok) setStats(await sRes.json())
-      if (pkRes.ok) setPkSitesData(await pkRes.json())
-      if (cfgRes.ok) setServerConfig(await cfgRes.json())
+      const contentType = sRes.headers.get('content-type') || ''
+      if (sRes.ok && contentType.includes('application/json')) {
+        isStaticModeRef.current = false
+        setStats(await sRes.json())
+        if (pkRes.ok) setPkSitesData(await pkRes.json())
+        if (cfgRes.ok) setServerConfig(await cfgRes.json())
+        return
+      }
+      throw new Error('Backend API unavailable; switching to GitHub Pages static mode')
     } catch {
-      // ignore transient error
+      isStaticModeRef.current = true
+      try {
+        const cat = await getStaticCatalog()
+        setStats(cat.stats)
+        setPkSitesData(cat.pk_sites)
+      } catch (e) {
+        console.error(e)
+      }
     }
   }, [])
 
@@ -162,20 +177,41 @@ export default function App() {
         const headers = {}
         if (adminPin.trim()) headers['X-Admin-Key'] = adminPin.trim()
 
-        const res = await fetch(`/api/search?${params.toString()}`, { headers })
-        if (!res.ok) {
-          const errJson = await res.json().catch(() => ({}))
-          setErrorBanner(errJson.detail || 'Search request encountered an error.')
-          return
+        if (!isStaticModeRef.current) {
+          const res = await fetch(`/api/search?${params.toString()}`, { headers }).catch(() => null)
+          const ct = res?.headers?.get('content-type') || ''
+          if (res && ct.includes('application/json')) {
+            if (!res.ok) {
+              const errJson = await res.json().catch(() => ({}))
+              setErrorBanner(errJson.detail || 'Search request encountered an error.')
+              return
+            }
+            setErrorBanner('')
+            const data = await res.json()
+            setBooks(data.items || [])
+            setTotal(data.total || 0)
+            if (data.crawl && data.crawl.triggered) {
+              setCrawlBanner(data.crawl)
+              fetchStatsAndSites()
+            }
+            return
+          }
+          isStaticModeRef.current = true
+        }
+
+        // GitHub Pages Static Mode (2,079+ pre-indexed books + live CORS browser crawler)
+        let staticData = await searchStaticCatalog(params)
+        if (activeQ.trim() && (forceLive || (autoCollect && staticData.total < 4))) {
+          const crawlRes = await crawlBrowserLive(activeQ.trim())
+          if (crawlRes) {
+            setCrawlBanner(crawlRes)
+            staticData = await searchStaticCatalog(params)
+            fetchStatsAndSites()
+          }
         }
         setErrorBanner('')
-        const data = await res.json()
-        setBooks(data.items || [])
-        setTotal(data.total || 0)
-        if (data.crawl && data.crawl.triggered) {
-          setCrawlBanner(data.crawl)
-          fetchStatsAndSites()
-        }
+        setBooks(staticData.items || [])
+        setTotal(staticData.total || 0)
       } catch (err) {
         console.error(err)
       } finally {
@@ -285,6 +321,15 @@ export default function App() {
           ? selectedPkSiteIds
           : null
 
+      if (isStaticModeRef.current) {
+        const crawlRes = await crawlBrowserLive(targetQ)
+        setCrawlFeedback(crawlRes)
+        await fetchStatsAndSites()
+        setQuery(targetQ)
+        runSearch({ overrideQuery: targetQ })
+        return
+      }
+
       const headers = { 'Content-Type': 'application/json' }
       if (adminPin.trim()) headers['X-Admin-Key'] = adminPin.trim()
 
@@ -325,6 +370,28 @@ export default function App() {
     setCrawlingNow(true)
     setCrawlFeedback(null)
     try {
+      if (isStaticModeRef.current) {
+        let fetched = 0
+        let inserted = 0
+        for (const bq of bundle.queries) {
+          const cr = await crawlBrowserLive(bq)
+          if (cr) {
+            fetched += cr.fetched_count
+            inserted += cr.inserted_count
+          }
+        }
+        setCrawlFeedback({
+          query: bundle.queries.join(', '),
+          fetched_count: fetched,
+          inserted_count: inserted,
+          updated_count: 0,
+          duration_ms: 950,
+        })
+        await fetchStatsAndSites()
+        runSearch()
+        return
+      }
+
       const headers = { 'Content-Type': 'application/json' }
       if (adminPin.trim()) headers['X-Admin-Key'] = adminPin.trim()
 

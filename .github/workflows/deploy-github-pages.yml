@@ -1,0 +1,82 @@
+name: Deploy BiblioPulse to GitHub Pages
+
+on:
+  push:
+    branches: ["main"]
+  schedule:
+    # Weekly refresh of Pakistani bookstore data every Monday at 03:00 UTC
+    - cron: "0 3 * * 1"
+  workflow_dispatch:
+    inputs:
+      crawl_topic:
+        description: "Optional new topic/author to crawl from 24 Pakistani Bookstores before deploying"
+        required: false
+        default: ""
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: "pages"
+  cancel-in-progress: false
+
+jobs:
+  build-and-deploy:
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python 3.12
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install Python crawler dependencies
+        run: pip install httpx beautifulsoup4
+
+      - name: Optional crawl of 24 Pakistani Bookstores
+        if: ${{ github.event_name == 'schedule' || inputs.crawl_topic != '' }}
+        working-directory: backend
+        env:
+          CRAWL_TOPIC: ${{ inputs.crawl_topic }}
+        run: |
+          if [ -n "$CRAWL_TOPIC" ]; then
+            python -c "import asyncio; from pk_collectors import collect_from_pakistani_sites; from database import init_db, upsert_books; init_db(); recs, srcs, ms = asyncio.run(collect_from_pakistani_sites('$CRAWL_TOPIC', max_per_site=10)); print('Crawled:', len(recs), 'Inserted/Updated:', upsert_books(recs))"
+          else
+            python seed_pakistani_books.py
+          fi
+
+      - name: Export SQLite database to static catalog JSON
+        working-directory: backend
+        run: python export_static_catalog.py
+
+      - name: Set up Node.js 22
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+          cache: "npm"
+          cache-dependency-path: frontend/package-lock.json
+
+      - name: Build React Frontend for GitHub Pages
+        working-directory: frontend
+        run: |
+          npm ci
+          npm run build
+
+      - name: Setup GitHub Pages
+        uses: actions/configure-pages@v5
+
+      - name: Upload Pages artifact
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: frontend/dist
+
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4
