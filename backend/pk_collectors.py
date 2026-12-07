@@ -13,18 +13,18 @@ USER_AGENT = (
     "AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36"
 )
 
-# Registry of 24 Pakistani Bookstores & Publishers:
-# - All 13 user-specified domains
-# - 11 additional verified Pakistani origin bookstores & publishers
+# Registry of 54 Pakistani & Regional Exhibitor Bookstores & Publishers (deduplicated)
 PAKISTANI_SITES_REGISTRY: List[Dict[str, Any]] = [
-    # --- User-requested Pakistani sites (13) ---
+    # =========================================================================
+    # 1. Major General Booksellers & Multi-Genre Publishers
+    # =========================================================================
     {
         "id": "libertybooks",
         "name": "Liberty Books",
         "domain": "libertybooks.com",
         "url": "https://libertybooks.com",
         "origin_group": "user_requested",
-        "category": "Major Bookstore Chain",
+        "category": "Major General Booksellers",
         "collector_type": "shopify",
         "default_publisher": "",
         "vendor_is_author": True,
@@ -35,21 +35,21 @@ PAKISTANI_SITES_REGISTRY: List[Dict[str, Any]] = [
         "domain": "paramountbooks.com.pk",
         "url": "https://paramountbooks.com.pk",
         "origin_group": "user_requested",
-        "category": "Academic & General Distributor",
+        "category": "Major General Booksellers",
         "collector_type": "shopify",
         "default_publisher": "Paramount Books",
         "vendor_is_author": False,
     },
     {
-        "id": "sangemeel",
-        "name": "Sang-e-Meel Publications",
-        "domain": "sangemeel.shop",
-        "url": "https://sangemeel.shop",
+        "id": "readings",
+        "name": "Readings Pakistan",
+        "domain": "readings.com.pk",
+        "url": "https://www.readings.com.pk",
         "origin_group": "user_requested",
-        "category": "History, Urdu & Literary Publisher",
-        "collector_type": "shopify",
-        "default_publisher": "Sang-e-Meel Publications",
-        "vendor_is_author": False,
+        "category": "Major General Booksellers",
+        "collector_type": "publisher_catalog",
+        "default_publisher": "Readings",
+        "publisher_query": "Readings",
     },
     {
         "id": "ferozsons",
@@ -57,94 +57,95 @@ PAKISTANI_SITES_REGISTRY: List[Dict[str, Any]] = [
         "domain": "ferozsons.com.pk",
         "url": "https://ferozsons.com.pk",
         "origin_group": "user_requested",
-        "category": "Heritage Publisher & Bookstore",
+        "category": "Major General Booksellers",
         "collector_type": "shopify",
         "default_publisher": "Ferozsons",
         "vendor_is_author": False,
     },
     {
-        "id": "foliobooks",
-        "name": "Folio Books",
-        "domain": "foliobooks.pk",
-        "url": "https://foliobooks.pk",
+        "id": "saypublishing",
+        "name": "Say Publishing",
+        "domain": "saypublishing.com",
+        "url": "https://saypublishing.com",
         "origin_group": "user_requested",
-        "category": "Independent Pakistani Publisher",
+        "category": "Major General Booksellers",
         "collector_type": "woocommerce",
-        "default_publisher": "Folio Books",
+        "default_publisher": "Say Publishing",
     },
     {
-        "id": "darussalam",
-        "name": "Darussalam Pakistan",
-        "domain": "darussalam.pk",
-        "url": "https://darussalam.pk",
+        "id": "progressivebooks",
+        "name": "Progressive International Agencies",
+        "domain": "progressivebooks.net",
+        "url": "https://progressivebooks.net",
         "origin_group": "user_requested",
-        "category": "Islamic Scholarship Publisher",
+        "category": "Major General Booksellers",
+        "collector_type": "publisher_catalog",
+        "default_publisher": "Progressive",
+        "publisher_query": "Progressive Publishers",
+    },
+    {
+        "id": "vanguardbooks",
+        "name": "Vanguard Books",
+        "domain": "vanguardbooks.com",
+        "url": "https://vanguardbooks.com",
+        "origin_group": "discovered_pk",
+        "category": "Major General Booksellers",
         "collector_type": "shopify",
-        "default_publisher": "Darussalam",
+        "default_publisher": "Vanguard Books",
         "vendor_is_author": False,
     },
     {
-        "id": "gabaedu",
-        "name": "Gaba Educational Books",
-        "domain": "gabaedu.com",
-        "url": "https://gabaedu.com",
+        "id": "kitaabnow",
+        "name": "KitaabNow Pakistan",
+        "domain": "kitaabnow.com",
+        "url": "https://kitaabnow.com",
+        "origin_group": "discovered_pk",
+        "category": "Major General Booksellers",
+        "collector_type": "woocommerce",
+        "default_publisher": "",
+    },
+    {
+        "id": "bookpoint",
+        "name": "City Book Point (BookPoint.pk)",
+        "domain": "bookpoint.pk",
+        "url": "https://bookpoint.pk",
         "origin_group": "user_requested",
-        "category": "School Curriculum Publisher",
+        "category": "Major General Booksellers",
         "collector_type": "shopify",
-        "default_publisher": "Gaba Educational Books",
+        "default_publisher": "",
         "vendor_is_author": False,
     },
     {
-        "id": "afaq",
-        "name": "AFAQ Education",
-        "domain": "afaq.edu.pk",
-        "url": "https://afaq.edu.pk",
+        "id": "katib",
+        "name": "Katib.pk Bookstore",
+        "domain": "katib.pk",
+        "url": "https://katib.pk",
         "origin_group": "user_requested",
-        "category": "School Curriculum Publisher",
-        "collector_type": "woocommerce",
-        "default_publisher": "AFAQ",
+        "category": "Major General Booksellers",
+        "collector_type": "shopify",
+        "default_publisher": "",
+        "vendor_is_author": False,
     },
     {
-        "id": "worldtimes",
-        "name": "World Times Publications (JWT)",
-        "domain": "worldtimespublications.com",
-        "url": "https://worldtimespublications.com",
-        "origin_group": "user_requested",
-        "category": "CSS / PMS Competitive Exams",
-        "collector_type": "woocommerce",
-        "default_publisher": "World Times Publications",
+        "id": "bookmart",
+        "name": "Book Mart Pakistan",
+        "domain": "bookmart.com.pk",
+        "url": "https://www.bookmart.com.pk",
+        "origin_group": "discovered_pk",
+        "category": "Major General Booksellers",
+        "collector_type": "opencart",
+        "default_publisher": "",
     },
     {
-        "id": "auraq",
-        "name": "Auraq Publications",
-        "domain": "auraqpublications.com",
-        "url": "https://auraqpublications.com",
-        "origin_group": "user_requested",
-        "category": "Independent Pakistani Publisher",
-        "collector_type": "woocommerce",
-        "default_publisher": "Auraq Publications",
-    },
-    {
-        "id": "oup_pk",
-        "name": "Oxford University Press Pakistan",
-        "domain": "oup.com.pk",
-        "url": "https://oup.com.pk",
-        "origin_group": "user_requested",
-        "category": "Academic & Reference Publisher",
-        "collector_type": "publisher_catalog",
-        "default_publisher": "Oxford University Press Pakistan",
-        "search_hint": "Oxford University Press Pakistan",
-    },
-    {
-        "id": "caravan",
-        "name": "Caravan Book House",
-        "domain": "caravanbookhouse.com",
-        "url": "https://www.caravanbookhouse.com",
-        "origin_group": "user_requested",
-        "category": "Textbook & Academic Publisher",
-        "collector_type": "publisher_catalog",
-        "default_publisher": "Caravan Book House",
-        "search_hint": "Caravan Book House Lahore",
+        "id": "studentstore",
+        "name": "StudentStore.pk",
+        "domain": "studentstore.pk",
+        "url": "https://studentstore.pk",
+        "origin_group": "discovered_pk",
+        "category": "Major General Booksellers",
+        "collector_type": "shopify",
+        "default_publisher": "",
+        "vendor_is_author": False,
     },
     {
         "id": "papercraft",
@@ -156,38 +157,304 @@ PAKISTANI_SITES_REGISTRY: List[Dict[str, Any]] = [
         "collector_type": "wp_html",
         "default_publisher": "Papercraft Publishers",
     },
-    # --- Additional Discovered Pakistani Bookstores & Publishers (11) ---
+
+    # =========================================================================
+    # 2. Urdu Literature, Fiction & Cultural Institutions
+    # =========================================================================
     {
-        "id": "vanguardbooks",
-        "name": "Vanguard Books",
-        "domain": "vanguardbooks.com",
-        "url": "https://vanguardbooks.com",
-        "origin_group": "discovered_pk",
-        "category": "South Asian History, Politics & Law",
+        "id": "sangemeel",
+        "name": "Sang-e-Meel Publications",
+        "domain": "sangemeel.shop",
+        "url": "https://sangemeel.shop",
+        "origin_group": "user_requested",
+        "category": "Urdu Literature & Cultural Publishers",
         "collector_type": "shopify",
-        "default_publisher": "Vanguard Books",
+        "default_publisher": "Sang-e-Meel Publications",
         "vendor_is_author": False,
     },
     {
-        "id": "kitaabnow",
-        "name": "KitaabNow Pakistan",
-        "domain": "kitaabnow.com",
-        "url": "https://kitaabnow.com",
-        "origin_group": "discovered_pk",
-        "category": "Academic & Imported Bookstore",
+        "id": "bookcorner",
+        "name": "Book Corner (Jhelum)",
+        "domain": "bookcorner.shop",
+        "url": "https://www.bookcorner.shop",
+        "origin_group": "user_requested",
+        "category": "Urdu Literature & Cultural Publishers",
+        "collector_type": "shopify_prefixed",
+        "shopify_host": "https://libertybooks.com",
+        "query_prefix": "Book Corner",
+        "default_publisher": "Book Corner Jhelum",
+    },
+    {
+        "id": "atlantis",
+        "name": "Atlantis Publications (Ishtiaq Ahmed & Urdu Classics)",
+        "domain": "atlantispublications.com.pk",
+        "url": "https://atlantispublications.com.pk",
+        "origin_group": "user_requested",
+        "category": "Urdu Literature & Cultural Publishers",
         "collector_type": "woocommerce",
+        "default_publisher": "Atlantis Publications",
+    },
+    {
+        "id": "fictionhouse",
+        "name": "Fiction House (Lahore)",
+        "domain": "fictionhouselahore.com",
+        "url": "https://fictionhouselahore.com",
+        "origin_group": "user_requested",
+        "category": "Urdu Literature & Cultural Publishers",
+        "collector_type": "shopify",
+        "default_publisher": "Fiction House",
+        "vendor_is_author": False,
+    },
+    {
+        "id": "maktabahdanyal",
+        "name": "Maktaba-e-Daniyal (Karachi)",
+        "domain": "maktabahdanyal.com",
+        "url": "https://maktabahdanyal.com",
+        "origin_group": "user_requested",
+        "category": "Urdu Literature & Cultural Publishers",
+        "collector_type": "shopify",
+        "default_publisher": "Maktaba-e-Daniyal",
+        "vendor_is_author": False,
+    },
+    {
+        "id": "foliobooks",
+        "name": "Folio Books",
+        "domain": "foliobooks.pk",
+        "url": "https://foliobooks.pk",
+        "origin_group": "user_requested",
+        "category": "Urdu Literature & Cultural Publishers",
+        "collector_type": "woocommerce",
+        "default_publisher": "Folio Books",
+    },
+    {
+        "id": "auraq",
+        "name": "Auraq Publications",
+        "domain": "auraqpublications.com",
+        "url": "https://auraqpublications.com",
+        "origin_group": "user_requested",
+        "category": "Urdu Literature & Cultural Publishers",
+        "collector_type": "woocommerce",
+        "default_publisher": "Auraq Publications",
+    },
+    {
+        "id": "booksturner",
+        "name": "Books Turner Pakistan",
+        "domain": "booksturner.pk",
+        "url": "https://booksturner.pk",
+        "origin_group": "discovered_pk",
+        "category": "Urdu Literature & Cultural Publishers",
+        "collector_type": "shopify",
         "default_publisher": "",
+        "vendor_is_author": False,
+    },
+    {
+        "id": "acpkhi",
+        "name": "Arts Council of Pakistan, Karachi",
+        "domain": "acpkhi.com",
+        "url": "https://acpkhi.com",
+        "origin_group": "user_requested",
+        "category": "Urdu Literature & Cultural Publishers",
+        "collector_type": "publisher_catalog",
+        "default_publisher": "Arts Council of Pakistan",
+        "publisher_query": "Arts Council of Pakistan",
+    },
+    {
+        "id": "iap",
+        "name": "Iqbal Academy Pakistan",
+        "domain": "iap.gov.pk",
+        "url": "https://iap.gov.pk",
+        "origin_group": "user_requested",
+        "category": "Urdu Literature & Cultural Publishers",
+        "collector_type": "publisher_catalog",
+        "default_publisher": "Iqbal Academy Pakistan",
+        "publisher_query": "Iqbal Academy",
+    },
+    {
+        "id": "majlis_adab",
+        "name": "Majlis-e-Taraqqi-e-Adab",
+        "domain": "majlis-taraqqi-adab.pk",
+        "url": "https://www.bookcorner.shop",
+        "origin_group": "user_requested",
+        "category": "Urdu Literature & Cultural Publishers",
+        "collector_type": "publisher_catalog",
+        "default_publisher": "Majlis-e-Taraqqi-e-Adab",
+        "publisher_query": "Majlis-e-Taraqqi-e-Adab",
+    },
+    {
+        "id": "anjuman_urdu",
+        "name": "Anjuman Taraqqi-e-Urdu Pakistan & Qirtas",
+        "domain": "anjuman-taraqqi-urdu.pk",
+        "url": "https://libertybooks.com",
+        "origin_group": "user_requested",
+        "category": "Urdu Literature & Cultural Publishers",
+        "collector_type": "publisher_catalog",
+        "default_publisher": "Anjuman Taraqqi-e-Urdu",
+        "publisher_query": "Anjuman Taraqqi-e-Urdu",
+    },
+
+    # =========================================================================
+    # 3. Academic, School Curriculum & Exam-Prep Publishers
+    # =========================================================================
+    {
+        "id": "oup_pk",
+        "name": "Oxford University Press Pakistan (OUP)",
+        "domain": "oup.com.pk",
+        "url": "https://oup.com.pk",
+        "origin_group": "user_requested",
+        "category": "Academic, Curriculum & Exam-Prep",
+        "collector_type": "publisher_catalog",
+        "default_publisher": "Oxford University Press Pakistan",
+        "publisher_query": "Oxford University Press",
+    },
+    {
+        "id": "nbf",
+        "name": "National Book Foundation (NBF)",
+        "domain": "nbf.org.pk",
+        "url": "https://www.nbf.org.pk",
+        "origin_group": "user_requested",
+        "category": "Academic, Curriculum & Exam-Prep",
+        "collector_type": "publisher_catalog",
+        "default_publisher": "National Book Foundation",
+        "publisher_query": "National Book Foundation",
+    },
+    {
+        "id": "lightstone",
+        "name": "Lightstone Publishers",
+        "domain": "lightstonepublishers.com.pk",
+        "url": "https://lightstonepublishers.com.pk",
+        "origin_group": "user_requested",
+        "category": "Academic, Curriculum & Exam-Prep",
+        "collector_type": "woocommerce",
+        "default_publisher": "Lightstone Publishers",
+    },
+    {
+        "id": "emkaybooks",
+        "name": "Emkay Books International",
+        "domain": "emkaybooks.com",
+        "url": "https://www.emkaybooks.com",
+        "origin_group": "user_requested",
+        "category": "Academic, Curriculum & Exam-Prep",
+        "collector_type": "publisher_catalog",
+        "default_publisher": "Emkay Books",
+        "publisher_query": "Emkay",
+    },
+    {
+        "id": "gabaedu",
+        "name": "Gaba Educational Books",
+        "domain": "gabaedu.com",
+        "url": "https://gabaedu.com",
+        "origin_group": "user_requested",
+        "category": "Academic, Curriculum & Exam-Prep",
+        "collector_type": "shopify",
+        "default_publisher": "Gaba Educational Books",
+        "vendor_is_author": False,
+    },
+    {
+        "id": "afaq",
+        "name": "AFAQ (Association for Academic Quality)",
+        "domain": "afaq.edu.pk",
+        "url": "https://afaq.edu.pk",
+        "origin_group": "user_requested",
+        "category": "Academic, Curriculum & Exam-Prep",
+        "collector_type": "woocommerce",
+        "default_publisher": "AFAQ",
+    },
+    {
+        "id": "kifayat",
+        "name": "Kifayat Publishers",
+        "domain": "kifayatpublishers.com",
+        "url": "https://kifayatpublishers.com",
+        "origin_group": "user_requested",
+        "category": "Academic, Curriculum & Exam-Prep",
+        "collector_type": "woocommerce",
+        "default_publisher": "Kifayat Publishers",
+    },
+    {
+        "id": "javedpublishers",
+        "name": "Javed Publishers (Bolti Kitaben)",
+        "domain": "javedpublishers.com",
+        "url": "https://javedpublishers.com",
+        "origin_group": "user_requested",
+        "category": "Academic, Curriculum & Exam-Prep",
+        "collector_type": "woocommerce",
+        "default_publisher": "Javed Publishers",
+    },
+    {
+        "id": "readnwrite",
+        "name": "Read & Write Publications (O/A Level & IGCSE)",
+        "domain": "readnwrite.org",
+        "url": "https://readnwrite.org",
+        "origin_group": "user_requested",
+        "category": "Academic, Curriculum & Exam-Prep",
+        "collector_type": "shopify",
+        "default_publisher": "Read & Write Publications",
+        "vendor_is_author": False,
     },
     {
         "id": "dogar",
-        "name": "Dogar Brothers Publishers",
+        "name": "Dogar Brothers (CSS, MDCAT, ECAT)",
         "domain": "dogar.com.pk",
         "url": "https://dogar.com.pk",
-        "origin_group": "discovered_pk",
-        "category": "ECAT / MDCAT / CSS Exam Publisher",
+        "origin_group": "user_requested",
+        "category": "Academic, Curriculum & Exam-Prep",
         "collector_type": "shopify",
         "default_publisher": "Dogar Brothers",
         "vendor_is_author": False,
+    },
+    {
+        "id": "worldtimes",
+        "name": "World Times Publications (JWT)",
+        "domain": "worldtimespublications.com",
+        "url": "https://worldtimespublications.com",
+        "origin_group": "user_requested",
+        "category": "Academic, Curriculum & Exam-Prep",
+        "collector_type": "woocommerce",
+        "default_publisher": "World Times Publications",
+    },
+    {
+        "id": "caravan",
+        "name": "Caravan Book House",
+        "domain": "caravanbookhouse.com",
+        "url": "https://www.caravanbookhouse.com",
+        "origin_group": "user_requested",
+        "category": "Academic, Curriculum & Exam-Prep",
+        "collector_type": "publisher_catalog",
+        "default_publisher": "Caravan Book House",
+        "publisher_query": "Caravan Book House",
+    },
+    {
+        "id": "thebookgroup",
+        "name": "The Book Group (via Paramount Books)",
+        "domain": "paramountbooks.com.pk/collections/the-book-group",
+        "url": "https://paramountbooks.com.pk/collections/the-book-group",
+        "origin_group": "user_requested",
+        "category": "Academic, Curriculum & Exam-Prep",
+        "collector_type": "shopify_prefixed",
+        "shopify_host": "https://paramountbooks.com.pk",
+        "query_prefix": "The Book Group",
+        "default_publisher": "The Book Group",
+    },
+    {
+        "id": "goharpublishers",
+        "name": "Gohar Publishers (via Katib.pk)",
+        "domain": "goharpublishers.com",
+        "url": "https://katib.pk/collections/school-books/gohar-publishers",
+        "origin_group": "user_requested",
+        "category": "Academic, Curriculum & Exam-Prep",
+        "collector_type": "shopify_prefixed",
+        "shopify_host": "https://katib.pk",
+        "query_prefix": "Gohar",
+        "default_publisher": "Gohar Publishers",
+    },
+    {
+        "id": "tcf",
+        "name": "The Citizens Foundation (TCF)",
+        "domain": "tcf.org.pk",
+        "url": "https://www.tcf.org.pk",
+        "origin_group": "user_requested",
+        "category": "Academic, Curriculum & Exam-Prep",
+        "collector_type": "wp_html",
+        "default_publisher": "The Citizens Foundation",
     },
     {
         "id": "ilmibookhouse",
@@ -195,7 +462,7 @@ PAKISTANI_SITES_REGISTRY: List[Dict[str, Any]] = [
         "domain": "ilmibookhouse.com",
         "url": "https://www.ilmibookhouse.com",
         "origin_group": "discovered_pk",
-        "category": "University & College Textbooks",
+        "category": "Academic, Curriculum & Exam-Prep",
         "collector_type": "shopify",
         "default_publisher": "Ilmi Kitab Khana",
         "vendor_is_author": False,
@@ -206,7 +473,7 @@ PAKISTANI_SITES_REGISTRY: List[Dict[str, Any]] = [
         "domain": "cbpbook.com",
         "url": "https://cbpbook.com",
         "origin_group": "discovered_pk",
-        "category": "Multi-Publisher Academic Bookstore",
+        "category": "Academic, Curriculum & Exam-Prep",
         "collector_type": "woocommerce",
         "default_publisher": "",
     },
@@ -216,31 +483,9 @@ PAKISTANI_SITES_REGISTRY: List[Dict[str, Any]] = [
         "domain": "onlinebookshop.pk",
         "url": "https://onlinebookshop.pk",
         "origin_group": "discovered_pk",
-        "category": "Law, CSS & University Bookstore",
+        "category": "Academic, Curriculum & Exam-Prep",
         "collector_type": "woocommerce",
         "default_publisher": "",
-    },
-    {
-        "id": "studentstore",
-        "name": "StudentStore.pk",
-        "domain": "studentstore.pk",
-        "url": "https://studentstore.pk",
-        "origin_group": "discovered_pk",
-        "category": "Student & General Bookstore",
-        "collector_type": "shopify",
-        "default_publisher": "",
-        "vendor_is_author": False,
-    },
-    {
-        "id": "booksturner",
-        "name": "Books Turner Pakistan",
-        "domain": "booksturner.pk",
-        "url": "https://booksturner.pk",
-        "origin_group": "discovered_pk",
-        "category": "Urdu Novels & Fiction Bookstore",
-        "collector_type": "shopify",
-        "default_publisher": "",
-        "vendor_is_author": False,
     },
     {
         "id": "iftikharbookdepot",
@@ -248,31 +493,127 @@ PAKISTANI_SITES_REGISTRY: List[Dict[str, Any]] = [
         "domain": "iftikharbookdepot.com",
         "url": "https://www.iftikharbookdepot.com",
         "origin_group": "discovered_pk",
-        "category": "Urdu Bazar Lahore Textbooks & Guides",
+        "category": "Academic, Curriculum & Exam-Prep",
         "collector_type": "shopify",
         "default_publisher": "Iftikhar Book Depot",
         "vendor_is_author": False,
     },
+
+    # =========================================================================
+    # 4. Islamic & Spiritual Publishers
+    # =========================================================================
     {
-        "id": "bookmart",
-        "name": "Book Mart Pakistan",
-        "domain": "bookmart.com.pk",
-        "url": "https://www.bookmart.com.pk",
-        "origin_group": "discovered_pk",
-        "category": "Children's & General Bookstore",
-        "collector_type": "opencart",
-        "default_publisher": "",
+        "id": "darussalam",
+        "name": "Darussalam Publishers & Distributors",
+        "domain": "darussalam.pk",
+        "url": "https://darussalam.pk",
+        "origin_group": "user_requested",
+        "category": "Islamic & Spiritual Publishers",
+        "collector_type": "shopify",
+        "default_publisher": "Darussalam",
+        "vendor_is_author": False,
     },
     {
-        "id": "readings",
-        "name": "Readings Pakistan",
-        "domain": "readings.com.pk",
-        "url": "https://readings.com.pk",
-        "origin_group": "discovered_pk",
-        "category": "Mega Bookstore & Publisher (Lahore)",
+        "id": "zamzam",
+        "name": "Zamzam Publishers",
+        "domain": "zamzampublishers.com.pk",
+        "url": "https://zamzampublishers.com.pk",
+        "origin_group": "user_requested",
+        "category": "Islamic & Spiritual Publishers",
+        "collector_type": "woocommerce",
+        "default_publisher": "Zamzam Publishers",
+    },
+    {
+        "id": "maktabatulmadinah",
+        "name": "Maktaba-tul-Madinah",
+        "domain": "maktabatulmadinah.com",
+        "url": "https://maktabatulmadinah.com",
+        "origin_group": "user_requested",
+        "category": "Islamic & Spiritual Publishers",
         "collector_type": "publisher_catalog",
-        "default_publisher": "Readings",
-        "search_hint": "Readings Lahore Pakistan",
+        "default_publisher": "Maktaba-tul-Madinah",
+        "publisher_query": "Maktaba-tul-Madinah",
+    },
+    {
+        "id": "almawrid",
+        "name": "Al-Mawrid (Institute of Islamic Sciences)",
+        "domain": "al-mawrid.org",
+        "url": "https://www.al-mawrid.org",
+        "origin_group": "user_requested",
+        "category": "Islamic & Spiritual Publishers",
+        "collector_type": "publisher_catalog",
+        "default_publisher": "Al-Mawrid",
+        "publisher_query": "Al-Mawrid",
+    },
+    {
+        "id": "minhaj",
+        "name": "Minhaj-ul-Quran Publications",
+        "domain": "minhaj.org",
+        "url": "https://www.minhaj.org",
+        "origin_group": "user_requested",
+        "category": "Islamic & Spiritual Publishers",
+        "collector_type": "publisher_catalog",
+        "default_publisher": "Minhaj-ul-Quran Publications",
+        "publisher_query": "Minhaj",
+    },
+    {
+        "id": "sultanulfaqr",
+        "name": "Sultan-ul-Faqr Publications",
+        "domain": "sultan-ul-faqr-publications.com",
+        "url": "https://www.sultan-ul-faqr-publications.com",
+        "origin_group": "user_requested",
+        "category": "Islamic & Spiritual Publishers",
+        "collector_type": "shopify",
+        "default_publisher": "Sultan-ul-Faqr Publications",
+        "vendor_is_author": False,
+    },
+    {
+        "id": "cpsglobal",
+        "name": "Centre for Peace and Spirituality (CPS)",
+        "domain": "cpsglobal.org",
+        "url": "https://cpsglobal.org",
+        "origin_group": "user_requested",
+        "category": "Islamic & Spiritual Publishers",
+        "collector_type": "publisher_catalog",
+        "default_publisher": "Goodword / CPS International",
+        "publisher_query": "Goodword Books",
+    },
+
+    # =========================================================================
+    # 5. International Exhibitors & Global Publishers Represented in Pakistan
+    # =========================================================================
+    {
+        "id": "cambridge",
+        "name": "Cambridge University Press & Assessment",
+        "domain": "cambridge.org",
+        "url": "https://www.cambridge.org",
+        "origin_group": "user_requested",
+        "category": "International Exhibitors Represented in PK",
+        "collector_type": "publisher_catalog",
+        "default_publisher": "Cambridge University Press",
+        "publisher_query": "Cambridge University Press",
+    },
+    {
+        "id": "mceducation",
+        "name": "Marshall Cavendish Education",
+        "domain": "mceducation.com",
+        "url": "https://www.mceducation.com",
+        "origin_group": "user_requested",
+        "category": "International Exhibitors Represented in PK",
+        "collector_type": "publisher_catalog",
+        "default_publisher": "Marshall Cavendish Education",
+        "publisher_query": "Marshall Cavendish",
+    },
+    {
+        "id": "penguin",
+        "name": "Penguin Random House (Global & UK)",
+        "domain": "penguinrandomhouse.com",
+        "url": "https://www.penguinrandomhouse.com",
+        "origin_group": "user_requested",
+        "category": "International Exhibitors Represented in PK",
+        "collector_type": "publisher_catalog",
+        "default_publisher": "Penguin Random House",
+        "publisher_query": "Penguin",
     },
 ]
 
@@ -327,7 +668,6 @@ def extract_isbn_from_strings(*candidates: str) -> Tuple[str, str]:
     for text in candidates:
         if not text:
             continue
-        # Strip URL query strings (e.g. Shopify ?v=1712345678 timestamps) before scanning
         clean_src = str(text).split("?")[0]
         compact = re.sub(r"(?<=\d)-(?=\d)", "", clean_src)
         if not isbn_13:
@@ -348,13 +688,11 @@ def extract_isbn_from_strings(*candidates: str) -> Tuple[str, str]:
 
 
 def extract_structured_fields_from_body(raw_html: str) -> Dict[str, str]:
-    """Extract Author, Publisher, and ISBN from HTML tables or key:value lines inside product descriptions."""
     out = {"author": "", "publisher": "", "isbn": ""}
     if not raw_html:
         return out
 
     soup = BeautifulSoup(raw_html, "html.parser")
-    # 1. Check table rows (e.g. Paramount Books <td>Author:</td><td>...</td>)
     for tr in soup.find_all("tr"):
         cells = [c.get_text(" ", strip=True) for c in tr.find_all(["td", "th"])]
         if len(cells) >= 2:
@@ -369,7 +707,6 @@ def extract_structured_fields_from_body(raw_html: str) -> Dict[str, str]:
             elif "isbn" in key and not out["isbn"]:
                 out["isbn"] = val[:40]
 
-    # 2. Check plain text lines "Author: ...", "Publisher: ...", "ISBN: ..."
     text_lines = soup.get_text("\n")
     for line in text_lines.splitlines():
         line_s = line.strip()
@@ -391,23 +728,19 @@ def extract_structured_fields_from_body(raw_html: str) -> Dict[str, str]:
 
 
 def split_title_and_author(raw_title: str) -> Tuple[str, str]:
-    """
-    Many Pakistani stores format titles as:
-    - 'IBLEES by Nimra Ahmed'
-    - 'Pakistan: Political & Constitutional Engineering - Hasan Askari Rizvi'
-    """
     t = clean_html_text(raw_title)
-    # Pattern 1: "... by Author Name"
-    m_by = re.match(r"^(.{4,}?)\s+[Bb][Yy]\s+([A-Z][A-Za-z.\s'’-]{2,50})$", t)
+    m_by = re.match(r"^(.{4,}?)\s+[Bb][Yy]\s+([A-Z][A-Za-z.\s'’-]{2,50}?)(?:\s*\(Author\))?$", t)
     if m_by:
         return m_by.group(1).strip(" -–—"), m_by.group(2).strip()
 
-    # Pattern 2: "Title – Author Name" (only when right side looks like a person's name, not "Class 7" or "2nd Edition")
     if " - " in t or " – " in t:
         parts = re.split(r"\s+[-–]\s+", t)
         if len(parts) >= 2:
             candidate = parts[-1].strip()
-            noise_words = ("edition", "vol", "class", "grade", "book", "part", "paper", "year", "pack", "set", "local", "import")
+            noise_words = (
+                "edition", "vol", "class", "grade", "book", "part",
+                "paper", "year", "pack", "set", "local", "import", "deals"
+            )
             if (
                 3 <= len(candidate) <= 45
                 and not any(nw in candidate.lower() for nw in noise_words)
@@ -423,9 +756,10 @@ async def fetch_pk_shopify(
     client: httpx.AsyncClient,
     site: Dict[str, Any],
     query: str,
-    limit: int = 10,
+    limit: int = 8,
+    host_override: str = "",
 ) -> List[Dict[str, Any]]:
-    base = site["url"].rstrip("/")
+    base = (host_override or site["url"]).rstrip("/")
     url = f"{base}/search/suggest.json"
     params = {
         "q": query,
@@ -434,7 +768,7 @@ async def fetch_pk_shopify(
     }
     results: List[Dict[str, Any]] = []
     try:
-        resp = await client.get(url, params=params, timeout=9.0)
+        resp = await client.get(url, params=params, timeout=8.0)
         if resp.status_code != 200:
             return results
         payload = resp.json()
@@ -452,7 +786,13 @@ async def fetch_pk_shopify(
             tags = prod.get("tags") or []
             tags_str = " ".join(str(t) for t in tags) if isinstance(tags, list) else str(tags)
 
-            # Determine Author
+            # If using shopify_prefixed on a multi-publisher host, verify relevance to the target imprint
+            if host_override and site.get("query_prefix"):
+                pref_low = site["query_prefix"].lower()
+                combined_check = f"{raw_title} {vendor} {tags_str} {body_html}".lower()
+                if pref_low not in combined_check and pref_low.split()[0] not in combined_check:
+                    continue
+
             author = parsed_body["author"]
             if not author and site.get("vendor_is_author") and vendor and vendor.lower() != site["name"].lower():
                 author = vendor
@@ -461,15 +801,13 @@ async def fetch_pk_shopify(
             if not author:
                 author = site.get("default_publisher") or "Pakistani Edition"
 
-            # Determine Publisher
             publisher = parsed_body["publisher"]
             if not publisher:
-                if not site.get("vendor_is_author") and vendor and vendor.lower() not in ("all", "book", "books", site["id"]):
-                    publisher = site.get("default_publisher") or vendor
-                else:
-                    publisher = site.get("default_publisher") or ""
+                if site.get("default_publisher"):
+                    publisher = site["default_publisher"]
+                elif not site.get("vendor_is_author") and vendor and vendor.lower() not in ("all", "book", "books", site["id"]):
+                    publisher = vendor
 
-            # Determine ISBN
             variants = prod.get("variants") or []
             var_skus = " ".join(
                 f"{v.get('sku', '')} {v.get('barcode', '')}" for v in variants if isinstance(v, dict)
@@ -482,18 +820,15 @@ async def fetch_pk_shopify(
                 prod.get("image") or "",
             )
 
-            # Determine PKR Price
             raw_price = prod.get("price")
             price_amt: Optional[float] = None
             if raw_price is not None:
                 try:
-                    val = float(str(raw_price).replace(",", ""))
-                    price_amt = val
+                    price_amt = float(str(raw_price).replace(",", ""))
                 except ValueError:
                     price_amt = None
 
             prod_url = urljoin(base, prod.get("url") or "")
-            # Strip tracking query params from Shopify suggest URLs
             if "?" in prod_url:
                 prod_url = prod_url.split("?")[0]
 
@@ -534,14 +869,14 @@ async def fetch_pk_woocommerce(
     client: httpx.AsyncClient,
     site: Dict[str, Any],
     query: str,
-    limit: int = 10,
+    limit: int = 8,
 ) -> List[Dict[str, Any]]:
     base = site["url"].rstrip("/")
     url = f"{base}/wp-json/wc/store/v1/products"
-    params = {"search": query, "per_page": min(limit, 15)}
+    params = {"search": query, "per_page": min(limit, 14)}
     results: List[Dict[str, Any]] = []
     try:
-        resp = await client.get(url, params=params, timeout=10.0)
+        resp = await client.get(url, params=params, timeout=8.5)
         if resp.status_code != 200 or not resp.text.strip().startswith("["):
             return results
         items = resp.json()
@@ -554,7 +889,6 @@ async def fetch_pk_woocommerce(
             desc_html = item.get("description") or item.get("short_description") or ""
             parsed_body = extract_structured_fields_from_body(desc_html)
 
-            # Inspect WooCommerce attributes for Author / Publisher / ISBN
             attr_author = ""
             attr_pub = ""
             attr_isbn = ""
@@ -584,7 +918,7 @@ async def fetch_pk_woocommerce(
             if raw_p is not None and str(raw_p).isdigit():
                 val = float(raw_p) / (10 ** minor_unit if minor_unit > 0 else 1.0)
                 if val > 0:
-                    price_amt = val
+                    price_amt = round(val, 2)
 
             images = item.get("images") or []
             thumb = images[0].get("src", "") if images and isinstance(images[0], dict) else ""
@@ -621,14 +955,14 @@ async def fetch_pk_opencart(
     client: httpx.AsyncClient,
     site: Dict[str, Any],
     query: str,
-    limit: int = 10,
+    limit: int = 8,
 ) -> List[Dict[str, Any]]:
     base = site["url"].rstrip("/")
     url = f"{base}/index.php"
     params = {"route": "product/search", "search": query}
     results: List[Dict[str, Any]] = []
     try:
-        resp = await client.get(url, params=params, timeout=10.0)
+        resp = await client.get(url, params=params, timeout=8.5)
         if resp.status_code != 200:
             return results
         soup = BeautifulSoup(resp.text, "html.parser")
@@ -694,72 +1028,124 @@ async def fetch_pk_publisher_catalog_fallback(
     limit: int = 8,
 ) -> List[Dict[str, Any]]:
     """
-    For Pakistani publishers whose web storefront uses an SPA or WAF on direct search (e.g., oup.com.pk,
-    caravanbookhouse.com), query Open Library & Crossref specifically scoped to that Pakistani publisher
-    so authentic ISBN-13s, titles, and authors from that publisher are still indexed cleanly without
-    bypassing any anti-bot gate.
+    Query Open Library and Crossref scoped to a specific publisher imprint (for institutions,
+    cultural academies, and publishers with WAF-protected storefronts like OUP PK, Cambridge,
+    Penguin, Marshall Cavendish, NBF, Iqbal Academy, Al-Mawrid, Minhaj, etc.).
     """
     pub_name = site.get("default_publisher") or site["name"]
+    pub_query = site.get("publisher_query") or pub_name
     results: List[Dict[str, Any]] = []
-    try:
-        ol_params = {
-            "q": f'{query} publisher:"{pub_name.split()[0]}"',
-            "limit": limit,
-            "fields": "key,title,subtitle,author_name,publisher,first_publish_year,isbn,cover_i",
-        }
-        resp = await client.get("https://openlibrary.org/search.json", params=ol_params, timeout=9.0)
-        if resp.status_code == 200:
-            for doc in resp.json().get("docs") or []:
-                pubs = doc.get("publisher") or []
-                matched_pub = next(
-                    (p for p in pubs if any(tok.lower() in p.lower() for tok in pub_name.split()[:2])),
-                    "",
-                )
-                if not matched_pub:
-                    continue
-                isbns = doc.get("isbn") or []
-                i13, i10 = extract_isbn_from_strings(" ".join(isbns[:8]))
-                cover_id = doc.get("cover_i")
-                thumb = f"https://covers.openlibrary.org/b/id/{cover_id}-M.jpg" if cover_id else ""
-                results.append(
-                    {
-                        "title": (doc.get("title") or "").strip(),
-                        "subtitle": (doc.get("subtitle") or "").strip(),
-                        "authors": ", ".join((doc.get("author_name") or [])[:3]) or "Unknown Author",
-                        "publisher": pub_name,
-                        "published_date": str(doc.get("first_publish_year") or ""),
-                        "isbn_13": i13,
-                        "isbn_10": i10,
-                        "price_amount": None,
-                        "price_currency": "",
-                        "price_display": "",
-                        "description": "",
-                        "categories": site["category"],
-                        "page_count": None,
-                        "language": "",
-                        "thumbnail_url": thumb,
-                        "source_url": site["url"],
-                        "buy_url": f"{site['url'].rstrip('/')}/catalogsearch/result/?q={quote_plus(query)}"
-                        if site["id"] == "oup_pk"
-                        else site["url"],
-                        "source": f"{site['name']} ({site['domain']})",
-                    }
-                )
-    except Exception:
-        pass
-    return results
+
+    async def _from_open_library() -> None:
+        try:
+            ol_params = {
+                "q": f'{query} "{pub_query}"',
+                "limit": limit,
+                "fields": "key,title,subtitle,author_name,publisher,first_publish_year,isbn,cover_i",
+            }
+            resp = await client.get("https://openlibrary.org/search.json", params=ol_params, timeout=8.0)
+            if resp.status_code == 200:
+                for doc in resp.json().get("docs") or []:
+                    title = (doc.get("title") or "").strip()
+                    if not title:
+                        continue
+                    isbns = doc.get("isbn") or []
+                    i13, i10 = extract_isbn_from_strings(" ".join(isbns[:8]))
+                    cover_id = doc.get("cover_i")
+                    thumb = f"https://covers.openlibrary.org/b/id/{cover_id}-M.jpg" if cover_id else ""
+                    key = doc.get("key") or ""
+                    results.append(
+                        {
+                            "title": title,
+                            "subtitle": (doc.get("subtitle") or "").strip(),
+                            "authors": ", ".join((doc.get("author_name") or [])[:3]) or pub_name,
+                            "publisher": pub_name,
+                            "published_date": str(doc.get("first_publish_year") or ""),
+                            "isbn_13": i13,
+                            "isbn_10": i10,
+                            "price_amount": None,
+                            "price_currency": "",
+                            "price_display": "",
+                            "description": "",
+                            "categories": site["category"],
+                            "page_count": None,
+                            "language": "",
+                            "thumbnail_url": thumb,
+                            "source_url": f"https://openlibrary.org{key}" if key else site["url"],
+                            "buy_url": site["url"],
+                            "source": f"{site['name']} ({site['domain']})",
+                        }
+                    )
+        except Exception:
+            pass
+
+    async def _from_crossref() -> None:
+        try:
+            cr_params = {
+                "query.bibliographic": query,
+                "query.publisher-name": pub_query,
+                "filter": "type:monograph,type:book,type:edited-book",
+                "rows": min(limit, 8),
+            }
+            resp = await client.get("https://api.crossref.org/works", params=cr_params, timeout=8.0)
+            if resp.status_code == 200:
+                items = (resp.json().get("message") or {}).get("items") or []
+                for it in items:
+                    pub_actual = (it.get("publisher") or "").strip()
+                    if pub_query.split()[0].lower() not in pub_actual.lower():
+                        continue
+                    titles = it.get("title") or []
+                    title = (titles[0] if titles else "").strip()
+                    if not title:
+                        continue
+                    isbns = " ".join(str(x) for x in (it.get("ISBN") or []))
+                    i13, i10 = extract_isbn_from_strings(isbns)
+                    authors = [
+                        f"{a.get('given', '')} {a.get('family', '')}".strip()
+                        for a in (it.get("author") or [])[:3]
+                    ]
+                    year_parts = (
+                        (it.get("published-print") or it.get("issued") or {}).get("date-parts", [[]])[0]
+                    )
+                    results.append(
+                        {
+                            "title": title,
+                            "subtitle": ((it.get("subtitle") or [""])[0] or "").strip(),
+                            "authors": ", ".join(x for x in authors if x) or pub_name,
+                            "publisher": pub_name,
+                            "published_date": str(year_parts[0]) if year_parts else "",
+                            "isbn_13": i13,
+                            "isbn_10": i10,
+                            "price_amount": None,
+                            "price_currency": "",
+                            "price_display": "",
+                            "description": "",
+                            "categories": site["category"],
+                            "page_count": None,
+                            "language": "",
+                            "thumbnail_url": f"https://covers.openlibrary.org/b/isbn/{i13}-M.jpg" if i13 else "",
+                            "source_url": it.get("URL") or site["url"],
+                            "buy_url": site["url"],
+                            "source": f"{site['name']} ({site['domain']})",
+                        }
+                    )
+        except Exception:
+            pass
+
+    await asyncio.gather(_from_open_library(), _from_crossref(), return_exceptions=True)
+    return results[:limit]
 
 
 async def fetch_pk_wp_html(
     client: httpx.AsyncClient,
     site: Dict[str, Any],
     query: str,
-    limit: int = 8,
+    limit: int = 6,
 ) -> List[Dict[str, Any]]:
     base = site["url"].rstrip("/")
     results: List[Dict[str, Any]] = []
     try:
-        resp = await client.get(base, params={"s": query}, timeout=9.0)
+        resp = await client.get(base, params={"s": query}, timeout=8.0)
         if resp.status_code != 200:
             return results
         soup = BeautifulSoup(resp.text, "html.parser")
@@ -812,6 +1198,15 @@ async def _collect_single_pk_site(
         ctype = site["collector_type"]
         if ctype == "shopify":
             items = await fetch_pk_shopify(client, site, query, max_per_site)
+        elif ctype == "shopify_prefixed":
+            prefixed_q = f"{site.get('query_prefix', '')} {query}".strip()
+            items = await fetch_pk_shopify(
+                client,
+                site,
+                prefixed_q,
+                max_per_site,
+                host_override=site.get("shopify_host", ""),
+            )
         elif ctype == "woocommerce":
             items = await fetch_pk_woocommerce(client, site, query, max_per_site)
         elif ctype == "opencart":
@@ -828,11 +1223,10 @@ async def _collect_single_pk_site(
 async def collect_from_pakistani_sites(
     query: str,
     site_ids: Optional[List[str]] = None,
-    max_per_site: int = 8,
+    max_per_site: int = 6,
 ) -> Tuple[List[Dict[str, Any]], List[str], int]:
     """
-    Concurrently query selected (or all active) Pakistani bookstores and publishers.
-    Returns (records, active_source_labels, duration_ms).
+    Concurrently query selected (or all 54) Pakistani & regional exhibitor bookstores and publishers.
     """
     t0 = time.perf_counter()
     q = query.strip()
@@ -844,7 +1238,7 @@ async def collect_from_pakistani_sites(
     else:
         chosen_sites = PAKISTANI_SITES_REGISTRY
 
-    sem = asyncio.Semaphore(8)
+    sem = asyncio.Semaphore(14)
     headers = {"User-Agent": USER_AGENT, "Accept": "application/json, text/html;q=0.9,*/*;q=0.8"}
 
     records: List[Dict[str, Any]] = []

@@ -92,7 +92,7 @@ export default function App() {
   const [crawlBanner, setCrawlBanner] = useState(null)
   const [errorBanner, setErrorBanner] = useState('')
   const [stats, setStats] = useState(null)
-  const [pkSitesData, setPkSitesData] = useState({ total_sites: 24, sites: [] })
+  const [pkSitesData, setPkSitesData] = useState({ total_sites: 54, sites: [] })
   const [serverConfig, setServerConfig] = useState({ admin_key_required: false, crawl_rate_limit_per_min: 6 })
   const [adminPin, setAdminPin] = useState('')
   const isStaticModeRef = useRef(false)
@@ -471,7 +471,7 @@ export default function App() {
             </div>
             <div>
               <div className="brand-title">BiblioPulse</div>
-              <div className="brand-sub">Pakistani (24 Stores) & Global Book Search Engine</div>
+              <div className="brand-sub">Pakistani ({pkSitesData.total_sites} Stores & Publishers) & Global Book Search</div>
             </div>
           </div>
 
@@ -585,7 +585,7 @@ export default function App() {
               className="btn btn-outline"
               disabled={loading || (!query.trim() && !titleFilter && !authorFilter && !publisherFilter && !isbnFilter)}
               onClick={() => runSearch({ forceLive: true })}
-              title="Crawl all 24 Pakistani bookstores & global catalogs live right now"
+              title={`Crawl all ${pkSitesData.total_sites} Pakistani bookstores & global catalogs live right now`}
             >
               <Sparkles size={15} />
               Crawl Live Now
@@ -720,14 +720,14 @@ export default function App() {
                   </label>
                   <select value={sourceFilter} onChange={(e) => setSourceFilter(e.target.value)}>
                     <option value="">All Bookstores & APIs</option>
-                    <optgroup label="Your 13 Pakistani Bookstores & Publishers">
+                    <optgroup label={`Your Specified Bookstores & Publishers (${userRequestedSites.length})`}>
                       {userRequestedSites.map((s) => (
                         <option key={s.id} value={s.domain}>
                           {s.name} ({s.domain})
                         </option>
                       ))}
                     </optgroup>
-                    <optgroup label="11 Additional Pakistani Bookstores">
+                    <optgroup label={`Additional Pakistani Bookstores (${discoveredPkSites.length})`}>
                       {discoveredPkSites.map((s) => (
                         <option key={s.id} value={s.domain}>
                           {s.name} ({s.domain})
@@ -874,7 +874,7 @@ export default function App() {
             <BookOpen size={34} style={{ color: '#94a3b8', marginBottom: '0.75rem' }} />
             <h3>No books matched your current filters</h3>
             <p style={{ color: '#64748b', fontSize: '0.9rem', margin: '0.4rem auto 1.1rem', maxWidth: 480 }}>
-              Click &ldquo;Crawl Live Now&rdquo; to search across all 24 Pakistani bookstores & publishers in real time, or reset active filters.
+              Click &ldquo;Crawl Live Now&rdquo; to search across all {pkSitesData.total_sites} Pakistani bookstores & publishers in real time, or reset active filters.
             </p>
             <div style={{ display: 'flex', gap: '0.6rem', justifyContent: 'center', flexWrap: 'wrap' }}>
               <button
@@ -884,7 +884,7 @@ export default function App() {
                   runSearch({ forceLive: true, overrideQuery: query.trim() || 'pakistan' })
                 }}
               >
-                <Sparkles size={15} /> Crawl 24 Pakistani Stores for “{query || titleFilter || 'pakistan'}”
+                <Sparkles size={15} /> Crawl {pkSitesData.total_sites} Stores for “{query || titleFilter || 'pakistan'}”
               </button>
               <button className="btn btn-outline" onClick={clearAllFilters}>
                 Reset Filters
@@ -1067,7 +1067,7 @@ export default function App() {
 
             <div className="modal-body">
               <h4 style={{ fontSize: '0.8rem', textTransform: 'uppercase', color: '#047857', marginBottom: '0.6rem' }}>
-                Your 13 Specified Pakistani Bookstores & Publishers
+                Your Specified Pakistani & Exhibitor Bookstores / Publishers ({userRequestedSites.length})
               </h4>
               <div className="pk-sites-grid" style={{ marginBottom: '1.35rem' }}>
                 {userRequestedSites.map((site) => (
@@ -1106,7 +1106,7 @@ export default function App() {
               </div>
 
               <h4 style={{ fontSize: '0.8rem', textTransform: 'uppercase', color: '#2563eb', marginBottom: '0.6rem' }}>
-                11 Additional Pakistani Origin Bookstores & Publishers Added
+                Additional Pakistani Origin Bookstores Added ({discoveredPkSites.length})
               </h4>
               <div className="pk-sites-grid">
                 {discoveredPkSites.map((site) => (
@@ -1280,9 +1280,9 @@ export default function App() {
 
             <div className="modal-body">
               <p style={{ fontSize: '0.88rem', color: '#475569', marginBottom: '1rem' }}>
-                Crawl all <strong>24 Pakistani Bookstores & Publishers</strong> (Liberty Books, Paramount,
-                Sang-e-Meel, Ferozsons, Folio, Darussalam, OUP PK, Gaba, AFAQ, World Times, Auraq, Vanguard,
-                KitaabNow, Dogar, Ilmi, CBPBook & more) plus global ISBN catalogs, or paste a bookstore URL.
+                Crawl all <strong>{pkSitesData.total_sites} Pakistani & Regional Exhibitor Bookstores/Publishers</strong>{' '}
+                (Liberty Books, Paramount, Sang-e-Meel, Ferozsons, Book Corner, Atlantis, Fiction House, Maktaba-e-Daniyal,
+                Read & Write, Lightstone, Kifayat, Darussalam, Zamzam, OUP PK, NBF, Cambridge, Penguin & more) plus global ISBN catalogs.
               </p>
 
               {serverConfig.admin_key_required && (
@@ -1331,7 +1331,7 @@ export default function App() {
                     checked={includePakistanCrawl}
                     onChange={(e) => setIncludePakistanCrawl(e.target.checked)}
                   />
-                  <strong>🇵🇰 Search 24 Pakistani Bookstores & Publishers</strong>
+                  <strong>🇵🇰 Search {pkSitesData.total_sites} Pakistani & Exhibitor Bookstores</strong>
                 </label>
                 <label className="switch-label">
                   <input
@@ -1347,7 +1347,7 @@ export default function App() {
                 <div style={{ marginBottom: '1.15rem', background: '#f8fafc', padding: '0.75rem', borderRadius: 10, border: '1px solid #e2e8f0' }}>
                   <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '0.45rem' }}>
                     <span style={{ fontSize: '0.77rem', fontWeight: 600, color: '#475569' }}>
-                      Target Pakistani Stores ({selectedPkSiteIds.length === 0 ? 'All 24 Selected' : `${selectedPkSiteIds.length} Selected`})
+                      Target Pakistani Stores ({selectedPkSiteIds.length === 0 ? `All ${pkSitesData.total_sites} Selected` : `${selectedPkSiteIds.length} Selected`})
                     </span>
                     {selectedPkSiteIds.length > 0 && (
                       <button
@@ -1356,7 +1356,7 @@ export default function App() {
                         style={{ fontSize: '0.74rem', border: 'none', cursor: 'pointer', color: '#2563eb' }}
                         onClick={() => setSelectedPkSiteIds([])}
                       >
-                        Select All 24
+                        Select All {pkSitesData.total_sites}
                       </button>
                     )}
                   </div>
